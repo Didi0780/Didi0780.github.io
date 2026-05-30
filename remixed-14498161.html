@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jean-Didier Franck SIA — Analyste SOC N1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #080e1a; --bg2: #0d1526; --bg3: #111d33; --card: #0f1c32;
+    --border: rgba(0,180,255,0.15); --border2: rgba(0,180,255,0.3);
+    --accent: #00b4ff; --accent2: #00ffc2; --accent3: #7b61ff;
+    --text: #e8f0ff; --text2: #8a9bc4; --text3: #3d5275;
+    --danger: #ff4d6d; --warning: #ffb020; --success: #00d68f;
+    --mono: 'JetBrains Mono', monospace; --sans: 'Sora', sans-serif;
+    --glow: 0 0 20px rgba(0,180,255,0.15);
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.7; font-size: 15px; overflow-x: hidden; }
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: linear-gradient(rgba(0,180,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,180,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px; pointer-events: none; z-index: 0;
+  }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(8,14,26,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border); padding: 0 2rem; height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo { font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: 0.05em; }
+  .nav-logo span { color: var(--accent2); }
+  nav ul { display: flex; list-style: none; gap: 2rem; }
+  nav a { font-family: var(--mono); font-size: 12px; color: var(--text2); text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+  nav a:hover { color: var(--accent); }
+  main { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+
+  /* HERO */
+  #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 80px; padding-bottom: 4rem; }
+  .status-badge { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; color: var(--success); background: rgba(0,214,143,0.08); border: 1px solid rgba(0,214,143,0.25); border-radius: 100px; padding: 6px 14px; margin-bottom: 2rem; letter-spacing: 0.06em; }
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--success); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+  h1 { font-family: var(--sans); font-size: clamp(2.4rem,6vw,4.2rem); font-weight: 700; line-height: 1.1; margin-bottom: 0.3rem; letter-spacing: -0.02em; }
+  h1 .accent { color: var(--accent); } h1 .accent2 { color: var(--accent2); }
+  .hero-title { font-family: var(--mono); font-size: clamp(0.9rem,2vw,1.15rem); color: var(--text2); margin-bottom: 1.5rem; letter-spacing: 0.04em; }
+  .hero-title .highlight { color: var(--accent3); }
+  .hero-desc { max-width: 640px; color: var(--text2); font-size: 15px; line-height: 1.8; margin-bottom: 2.5rem; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 6px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: all 0.2s; border: none; }
+  .btn-primary { background: var(--accent); color: #080e1a; font-weight: 700; }
+  .btn-primary:hover { background: #33c8ff; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,180,255,0.3); }
+  .btn-outline { background: transparent; color: var(--accent2); border: 1px solid rgba(0,255,194,0.3); }
+  .btn-outline:hover { background: rgba(0,255,194,0.06); border-color: var(--accent2); }
+  .hero-stats { display: flex; gap: 3rem; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+  .stat-item { text-align: left; }
+  .stat-num { font-family: var(--mono); font-size: 1.8rem; font-weight: 700; color: var(--accent); display: block; }
+  .stat-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* SECTIONS */
+  section { padding: 5rem 0; border-top: 1px solid var(--border); }
+  .section-tag { font-family: var(--mono); font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 8px; }
+  .section-tag::before { content: '//'; color: var(--text3); }
+  h2 { font-size: clamp(1.6rem,3.5vw,2.4rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+  .section-sub { color: var(--text2); font-size: 15px; max-width: 560px; margin-bottom: 3rem; }
+
+  /* DOMAIN CARDS */
+  .domains-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.5rem; }
+  .domain-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.75rem;
+    transition: all 0.25s; position: relative; overflow: hidden;
+  }
+  .domain-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--line-color, var(--accent)), transparent); opacity: 0.7;
+  }
+  .domain-card:hover { border-color: var(--border2); transform: translateY(-3px); box-shadow: var(--glow); }
+  .domain-header { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; }
+  .domain-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .domain-title { font-weight: 600; font-size: 14px; color: var(--text); line-height: 1.3; }
+  .domain-bullets { list-style: none; display: flex; flex-direction: column; gap: 7px; margin-bottom: 1rem; }
+  .domain-bullets li { font-size: 12.5px; color: var(--text2); padding-left: 1.2rem; position: relative; line-height: 1.6; }
+  .domain-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 10px; top: 4px; }
+  .domain-bullets li strong { color: var(--text); font-weight: 500; }
+  .domain-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 0.75rem; }
+  .tag { font-family: var(--mono); font-size: 10px; padding: 3px 8px; border-radius: 4px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); color: var(--text2); letter-spacing: 0.03em; }
+  .tag.blue { background: rgba(0,180,255,0.08); border-color: rgba(0,180,255,0.2); color: #6dd5ff; }
+  .tag.green { background: rgba(0,255,194,0.07); border-color: rgba(0,255,194,0.2); color: #4dffd3; }
+  .tag.purple { background: rgba(123,97,255,0.08); border-color: rgba(123,97,255,0.2); color: #a991ff; }
+  .tag.red { background: rgba(255,77,109,0.08); border-color: rgba(255,77,109,0.2); color: #ff8099; }
+  .tag.yellow { background: rgba(255,176,32,0.08); border-color: rgba(255,176,32,0.2); color: #ffd080; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+  .skill-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.4rem; transition: border-color 0.2s; }
+  .skill-card:hover { border-color: var(--border2); }
+  .skill-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 0.9rem; }
+  .skill-icon { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+  .icon-blue { background: rgba(0,180,255,0.12); color: var(--accent); }
+  .icon-green { background: rgba(0,255,194,0.1); color: var(--accent2); }
+  .icon-purple { background: rgba(123,97,255,0.12); color: var(--accent3); }
+  .icon-yellow { background: rgba(255,176,32,0.1); color: var(--warning); }
+  .skill-card-title { font-weight: 600; font-size: 13px; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+
+  /* EXPERIENCE */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 0; width: 1px; background: linear-gradient(to bottom, var(--accent), transparent); }
+  .timeline-item { position: relative; margin-bottom: 2.5rem; }
+  .timeline-item::before { content: ''; position: absolute; left: -2.3rem; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px rgba(0,180,255,0.5); }
+  .exp-header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.25rem; }
+  .exp-role { font-weight: 600; font-size: 15px; color: var(--text); }
+  .exp-date { font-family: var(--mono); font-size: 11px; color: var(--accent); background: rgba(0,180,255,0.08); border: 1px solid rgba(0,180,255,0.2); padding: 3px 10px; border-radius: 100px; white-space: nowrap; }
+  .exp-badge { font-family: var(--mono); font-size: 10px; color: var(--warning); background: rgba(255,176,32,0.08); border: 1px solid rgba(255,176,32,0.2); padding: 2px 8px; border-radius: 100px; }
+  .exp-company { font-size: 13px; color: var(--text2); margin-bottom: 0.6rem; }
+  .exp-company span { color: var(--accent2); }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .exp-bullets li { font-size: 13.5px; color: var(--text2); padding-left: 1.1rem; position: relative; }
+  .exp-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 10px; top: 4px; }
+
+  /* CERTS */
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .cert-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; display: flex; flex-direction: column; gap: 7px; transition: border-color 0.2s; }
+  .cert-card:hover { border-color: var(--border2); }
+  .cert-icon { font-size: 22px; }
+  .cert-name { font-weight: 600; font-size: 13px; color: var(--text); }
+  .cert-org { font-family: var(--mono); font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; }
+  .cert-status { font-family: var(--mono); font-size: 10px; padding: 3px 8px; border-radius: 100px; width: fit-content; }
+  .cert-status.done { background: rgba(0,214,143,0.1); color: var(--success); border: 1px solid rgba(0,214,143,0.25); }
+  .cert-status.inprogress { background: rgba(255,176,32,0.1); color: var(--warning); border: 1px solid rgba(255,176,32,0.25); }
+
+  /* TERMINAL */
+  .terminal { background: #020b14; border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem 1.5rem; font-family: var(--mono); font-size: 12px; line-height: 1.9; margin-bottom: 2rem; }
+  .terminal-bar { display: flex; gap: 6px; margin-bottom: 1rem; }
+  .t-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .t-dot:nth-child(1){background:#ff5f57} .t-dot:nth-child(2){background:#febc2e} .t-dot:nth-child(3){background:#28c840}
+  .t-prompt{color:var(--accent2)} .t-cmd{color:var(--text)} .t-out{color:var(--text2)}
+  .t-key{color:var(--accent3)} .t-val{color:var(--warning)} .t-ok{color:var(--success)}
+  .t-cursor { display: inline-block; width: 8px; height: 13px; background: var(--accent); animation: blink 1.2s step-end infinite; vertical-align: middle; margin-left: 2px; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .contact-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; display: flex; align-items: center; gap: 12px; text-decoration: none; transition: all 0.2s; }
+  .contact-item:hover { border-color: var(--border2); box-shadow: var(--glow); transform: translateY(-2px); }
+  .contact-icon { width: 40px; height: 40px; border-radius: 8px; background: rgba(0,180,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .contact-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; font-family: var(--mono); }
+  .contact-value { font-size: 13px; color: var(--text); font-weight: 500; }
+
+  footer { border-top: 1px solid var(--border); padding: 2rem 0; text-align: center; }
+  .footer-inner { font-family: var(--mono); font-size: 11px; color: var(--text3); }
+  .footer-inner span { color: var(--accent); }
+
+  @media (max-width: 700px) {
+    nav ul { display: none; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">jd<span>@</span>soc ~ %</div>
+  <ul>
+    <li><a href="#domaines">domaines</a></li>
+    <li><a href="#competences">skills</a></li>
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#certifications">certs</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <section id="hero" style="border:none;">
+    <div class="status-badge">
+      <span class="status-dot"></span>
+      Disponible — Recherche active partout en France
+    </div>
+    <h1>Jean-Didier<br><span class="accent">Franck</span> <span class="accent2">SIA</span></h1>
+    <p class="hero-title">
+      <span class="highlight">Analyste SOC N1 — Profil Débutant</span> · Blue Team · Threat Detection · SIEM/EDR
+    </p>
+    <p class="hero-desc">
+      Diplômé M2 Cybersécurité & Cloud, je débute ma carrière en cybersécurité avec une formation solide en surveillance SOC, détection d'incidents et Blue Team. Passionné par la protection des systèmes, je cherche à mettre en pratique mes compétences dans un environnement professionnel stimulant.
+    </p>
+    <div class="hero-cta">
+      <a href="mailto:jeandidier4100@gmail.com" class="btn btn-primary">✉ Me contacter</a>
+      <a href="#domaines" class="btn btn-outline">→ Mes domaines</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">6</span>
+        <span class="stat-label">Domaines BTL1</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">1–2</span>
+        <span class="stat-label">Ans d'expérience IT</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">M2</span>
+        <span class="stat-label">Cybersécurité & Cloud</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">4</span>
+        <span class="stat-label">Certifications</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 DOMAINES -->
+  <section id="domaines">
+    <div class="section-tag">core domains</div>
+    <h2>6 Domaines de compétences</h2>
+    <p class="section-sub">Compétences construites via la formation BTL1, des labs pratiques et des projets académiques — avec exemples concrets de mise en application.</p>
+
+    <div class="domains-grid">
+
+      <!-- 1. Principes fondamentaux -->
+      <div class="domain-card" style="--line-color: var(--accent);">
+        <div class="domain-header">
+          <div class="domain-icon icon-blue">🔐</div>
+          <div class="domain-title">Principes fondamentaux de la sécurité</div>
+        </div>
+        <ul class="domain-bullets">
+          <li><strong>CIA Triad :</strong> application des concepts de Confidentialité, Intégrité et Disponibilité pour évaluer l'impact d'un incident.</li>
+          <li><strong>Modèles de sécurité :</strong> compréhension du Zero Trust, de la défense en profondeur et du principe du moindre privilège.</li>
+          <li><strong>Protocoles réseau :</strong> analyse de trafic TCP/IP, DNS, HTTP/S et SMTP pour identifier des comportements anormaux.</li>
+          <li><strong>Pratique :</strong> sur TryHackMe, configuration d'un pare-feu et application de règles d'accès basées sur les rôles (RBAC).</li>
+        </ul>
+        <div class="domain-tags">
+          <span class="tag blue">CIA Triad</span><span class="tag blue">Zero Trust</span><span class="tag blue">TCP/IP</span><span class="tag">RBAC</span><span class="tag">ISO 27001</span>
+        </div>
+      </div>
+
+      <!-- 2. Phishing -->
+      <div class="domain-card" style="--line-color: var(--warning);">
+        <div class="domain-header">
+          <div class="domain-icon icon-yellow">🎣</div>
+          <div class="domain-title">Analyse du phishing</div>
+        </div>
+        <ul class="domain-bullets">
+          <li><strong>En-têtes d'e-mails :</strong> lecture et vérification des champs SPF, DKIM, DMARC pour valider l'authenticité d'un expéditeur.</li>
+          <li><strong>URLs malveillantes :</strong> désamorçage et analyse de liens suspects via URLScan.io et VirusTotal.</li>
+          <li><strong>Pièces jointes :</strong> soumission de fichiers douteux à un sandbox (Any.run) pour observer leur comportement.</li>
+          <li><strong>Pratique :</strong> investigation de 10+ scénarios de phishing simulés — rédaction de rapports de qualification d'incident.</li>
+        </ul>
+        <div class="domain-tags">
+          <span class="tag yellow">SPF/DKIM</span><span class="tag yellow">URLScan</span><span class="tag yellow">VirusTotal</span><span class="tag">Any.run</span><span class="tag">Header Analysis</span>
+        </div>
+      </div>
+
+      <!-- 3. Threat Intelligence -->
+      <div class="domain-card" style="--line-color: var(--accent3);">
+        <div class="domain-header">
+          <div class="domain-icon icon-purple">🕵️</div>
+          <div class="domain-title">Renseignements sur les menaces (CTI)</div>
+        </div>
+        <ul class="domain-bullets">
+          <li><strong>MITRE ATT&CK :</strong> identification des techniques, tactiques et procédures (TTPs) utilisées par des groupes APT connus.</li>
+          <li><strong>Cyber Kill Chain :</strong> décomposition d'une attaque en 7 phases pour anticiper et bloquer la progression d'un attaquant.</li>
+          <li><strong>IoC :</strong> collecte et enrichissement d'indicateurs de compromission (IP, domaines, hashes) via MISP et VirusTotal.</li>
+          <li><strong>Pratique :</strong> analyse du groupe APT Lazarus — cartographie de leurs TTPs sur ATT&CK Navigator.</li>
+        </ul>
+        <div class="domain-tags">
+          <span class="tag purple">MITRE ATT&CK</span><span class="tag purple">MISP</span><span class="tag purple">Kill Chain</span><span class="tag">IoC</span><span class="tag">APT</span>
+        </div>
+      </div>
+
+      <!-- 4. Criminalistique numérique -->
+      <div class="domain-card" style="--line-color: var(--danger);">
+        <div class="domain-header">
+          <div class="domain-icon icon-red">🔬</div>
+          <div class="domain-title">Criminalistique numérique (DFIR)</div>
+        </div>
+        <ul class="domain-bullets">
+          <li><strong>Analyse mémoire :</strong> extraction et investigation de dumps RAM avec Volatility pour identifier des processus malveillants.</li>
+          <li><strong>Analyse de disque :</strong> examen d'images forensiques avec Autopsy — recherche d'artefacts supprimés ou cachés.</li>
+          <li><strong>Collecte de preuves :</strong> utilisation de KAPE et FTK Imager dans le respect de la chaîne de custody.</li>
+          <li><strong>Pratique :</strong> investigation d'un scénario Windows compromis — identification du processus malveillant et chronologie de l'attaque.</li>
+        </ul>
+        <div class="domain-tags">
+          <span class="tag red">Volatility</span><span class="tag red">Autopsy</span><span class="tag red">KAPE</span><span class="tag">FTK Imager</span><span class="tag">Wireshark</span>
+        </div>
+      </div>
+
+      <!-- 5. SIEM -->
+      <div class="domain-card" style="--line-color: var(--accent2);">
+        <div class="domain-header">
+          <div class="domain-icon icon-green">📊</div>
+          <div class="domain-title">Gestion des informations et événements de sécurité (SIEM)</div>
+        </div>
+        <ul class="domain-bullets">
+          <li><strong>Ingestion de logs :</strong> collecte et normalisation de journaux Windows (Event IDs), Linux, firewall et proxy dans Splunk/ELK.</li>
+          <li><strong>Corrélation d'alertes :</strong> création de règles Sigma pour détecter des comportements suspects (ex : brute force, lateral movement).</li>
+          <li><strong>Tableaux de bord :</strong> construction de dashboards de supervision pour visualiser les tendances et les anomalies en temps réel.</li>
+          <li><strong>Pratique :</strong> détection d'un scan de port et d'une tentative de connexion RDP anormale via des alertes Splunk personnalisées.</li>
+        </ul>
+        <div class="domain-tags">
+          <span class="tag green">Splunk</span><span class="tag green">ELK Stack</span><span class="tag green">QRadar</span><span class="tag">Sigma</span><span class="tag">Event IDs</span>
+        </div>
+      </div>
+
+      <!-- 6. Incident Response -->
+      <div class="domain-card" style="--line-color: var(--accent);">
+        <div class="domain-header">
+          <div class="domain-icon icon-blue">🚨</div>
+          <div class="domain-title">Intervention en cas d'incident</div>
+        </div>
+        <ul class="domain-bullets">
+          <li><strong>Méthodologie PICERL :</strong> application des 6 phases (Préparation, Identification, Confinement, Éradication, Rétablissement, Lessons Learned).</li>
+          <li><strong>Playbooks :</strong> suivi de procédures standardisées pour qualifier et traiter des incidents (ransomware, phishing, exfiltration).</li>
+          <li><strong>Outils de cas :</strong> gestion des incidents dans TheHive5, création d'observables et coordination avec le SOAR Cortex.</li>
+          <li><strong>Pratique :</strong> simulation d'un incident ransomware — confinement de la machine, analyse des logs, rédaction du rapport post-incident.</li>
+        </ul>
+        <div class="domain-tags">
+          <span class="tag blue">PICERL</span><span class="tag blue">TheHive5</span><span class="tag blue">Cortex</span><span class="tag">Playbooks</span><span class="tag">SOAR</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- COMPÉTENCES TECH -->
+  <section id="competences">
+    <div class="section-tag">tech skills</div>
+    <h2>Compétences techniques</h2>
+    <p class="section-sub">Outils et technologies maîtrisés à travers la formation, les labs et les stages.</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-card-header"><div class="skill-icon icon-blue">🌐</div><div class="skill-card-title">Réseau & Infrastructure</div></div>
+        <div class="skill-tags"><span class="tag blue">TCP/IP · OSI</span><span class="tag blue">VLAN · DNS · DHCP</span><span class="tag blue">VPN</span><span class="tag">Cisco</span><span class="tag">Fortinet</span><span class="tag">Wallix</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-header"><div class="skill-icon icon-green">💻</div><div class="skill-card-title">Systèmes & Cloud</div></div>
+        <div class="skill-tags"><span class="tag green">Windows Server</span><span class="tag green">Linux</span><span class="tag green">Azure (AZ-900)</span><span class="tag green">AWS</span><span class="tag">Active Directory</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-header"><div class="skill-icon icon-purple">🛡️</div><div class="skill-card-title">Outils SOC</div></div>
+        <div class="skill-tags"><span class="tag purple">Splunk</span><span class="tag purple">Wazuh</span><span class="tag purple">SentinelOne</span><span class="tag">TheHive5</span><span class="tag">MISP</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-header"><div class="skill-icon icon-yellow">⚙️</div><div class="skill-card-title">Scripting & Divers</div></div>
+        <div class="skill-tags"><span class="tag yellow">Python (bases)</span><span class="tag yellow">Bash</span><span class="tag">PowerShell</span><span class="tag">Git</span><span class="tag">Virtualisation</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPÉRIENCE -->
+  <section id="experience">
+    <div class="section-tag">experience</div>
+    <h2>Expérience professionnelle</h2>
+    <p class="section-sub">Stages et premières expériences IT qui fondent mon profil débutant en cybersécurité.</p>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="exp-header">
+          <span class="exp-role">Stagiaire SOC & Support IA</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="exp-badge">Stage</span>
+            <span class="exp-date">Janv. – Avr. 2025</span>
+          </div>
+        </div>
+        <p class="exp-company"><span>Captivea</span> · Le Bourget, France</p>
+        <ul class="exp-bullets">
+          <li>Surveillance des événements de sécurité sur SIEM (Splunk, ELK) : analyse des logs, qualification des alertes.</li>
+          <li>Identification et escalade d'incidents selon les procédures ITIL vers N2/N3.</li>
+          <li>Participation à des tâches de support intégrant des outils d'Intelligence Artificielle.</li>
+          <li>Rédaction de tickets, rapports d'incidents et mise à jour des référentiels internes.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="exp-header">
+          <span class="exp-role">Stagiaire Administrateur Systèmes & Réseaux</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="exp-badge">Stage</span>
+            <span class="exp-date">2016 – 2017</span>
+          </div>
+        </div>
+        <p class="exp-company"><span>Net Télécom</span> · Abidjan, Côte d'Ivoire</p>
+        <ul class="exp-bullets">
+          <li>Administration Windows Server & Linux : gestion des comptes, accès, sauvegardes et restaurations.</li>
+          <li>Support N1/N2, diagnostic réseau, configuration d'équipements (switches, routeurs).</li>
+          <li>Participation aux projets de virtualisation et de sécurisation des infrastructures.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FORMATION -->
+  <section id="formation">
+    <div class="section-tag">education</div>
+    <h2>Formation</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="exp-header">
+          <span class="exp-role">Mastère 1 & 2 — Cybersécurité & Cloud</span>
+          <span class="exp-date">2023 – 2025</span>
+        </div>
+        <p class="exp-company"><span>Paris School of Technology and Business (PSTB)</span></p>
+        <ul class="exp-bullets">
+          <li>SOC, SIEM, gestion des incidents, gouvernance cyber (ISO 27001, RGPD)</li>
+          <li>Cloud AWS/Azure, audit de sécurité, cryptographie</li>
+          <li>Mémoire de fin d'études : déploiement d'un SOC Virtuel dans le Cloud</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="exp-header">
+          <span class="exp-role">Licence Professionnelle — Réseaux & Télécoms</span>
+          <span class="exp-date">2018 – 2019</span>
+        </div>
+        <p class="exp-company"><span>Institut CERCO</span> · Abidjan, Côte d'Ivoire</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="section-tag">certifications</div>
+    <h2>Certifications</h2>
+    <p class="section-sub">Certifications obtenues et en cours — axées sur le Cloud, le réseau et la Blue Team.</p>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-icon">☁️</div>
+        <div class="cert-name">AZ-900 Azure Fundamentals</div>
+        <div class="cert-org">Microsoft</div>
+        <span class="cert-status done">✓ Obtenu</span>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🔒</div>
+        <div class="cert-name">Analyste Jr Cybersécurité</div>
+        <div class="cert-org">Cisco</div>
+        <span class="cert-status done">✓ Obtenu</span>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🌐</div>
+        <div class="cert-name">CCNA</div>
+        <div class="cert-org">Cisco</div>
+        <span class="cert-status inprogress">⏳ En cours</span>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🛡️</div>
+        <div class="cert-name">Blue Team Level 1 (BTL1)</div>
+        <div class="cert-org">Security Blue Team</div>
+        <span class="cert-status inprogress">⏳ En cours</span>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">📋</div>
+        <div class="cert-name">Project Management Ready</div>
+        <div class="cert-org">PMI</div>
+        <span class="cert-status done">✓ Obtenu</span>
+      </div>
+    </div>
+
+    <div class="terminal" style="margin-top:2rem;">
+      <div class="terminal-bar"><div class="t-dot"></div><div class="t-dot"></div><div class="t-dot"></div></div>
+      <div><span class="t-prompt">jd@soc</span>:<span style="color:var(--accent3)">~</span>$ <span class="t-cmd">whoami --full</span></div>
+      <div class="t-out">──────────────────────────────────────────</div>
+      <div><span class="t-key">role</span>        : <span class="t-val">SOC Analyst N1 | Blue Team | Débutant</span></div>
+      <div><span class="t-key">location</span>    : <span class="t-val">France (mobilité nationale)</span></div>
+      <div><span class="t-key">education</span>   : <span class="t-val">M2 Cybersécurité & Cloud — PSTB 2025</span></div>
+      <div><span class="t-key">experience</span>  : <span class="t-val">1–2 ans (stages IT + SOC)</span></div>
+      <div><span class="t-key">in_progress</span> : <span class="t-val">BTL1 · CCNA</span></div>
+      <div><span class="t-key">status</span>      : <span class="t-ok">OPEN TO OPPORTUNITIES</span></div>
+      <div class="t-out">──────────────────────────────────────────</div>
+      <div><span class="t-prompt">jd@soc</span>:<span style="color:var(--accent3)">~</span>$ <span class="t-cursor"></span></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-tag">contact</div>
+    <h2>Me contacter</h2>
+    <p class="section-sub">Disponible pour toute opportunité en cybersécurité partout en France et en remote.</p>
+    <div class="contact-grid">
+      <a href="mailto:jeandidier4100@gmail.com" class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div><div class="contact-label">Email</div><div class="contact-value">jeandidier4100@gmail.com</div></div>
+      </a>
+      <a href="tel:+33769312208" class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div><div class="contact-label">Téléphone</div><div class="contact-value">+33 7 69 31 22 08</div></div>
+      </a>
+      <a href="https://www.linkedin.com/in/" target="_blank" class="contact-item">
+        <div class="contact-icon">💼</div>
+        <div><div class="contact-label">LinkedIn</div><div class="contact-value">Profil LinkedIn</div></div>
+      </a>
+      <div class="contact-item" style="cursor:default;">
+        <div class="contact-icon">📍</div>
+        <div><div class="contact-label">Localisation</div><div class="contact-value">France — Mobilité nationale</div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span>Jean-Didier Franck SIA</span> · Analyste SOC N1 · Île-de-France · <span>jeandidier4100@gmail.com</span>
+  </div>
+</footer>
+
+</body>
+</html>
